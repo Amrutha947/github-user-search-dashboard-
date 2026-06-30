@@ -54,13 +54,28 @@
 .theme-toggle-btn:hover {
   background-color: var(--input-bg);
   border-color: var(--text-muted);
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(1.02);
+}
+
+.theme-toggle-btn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .theme-toggle-btn svg {
   width: 16px;
   height: 16px;
   fill: currentColor;
+  transition: transform 0.5s ease;
+}
+
+.theme-toggle-btn:hover svg {
+  transform: rotate(30deg);
+}
+
+/* Search Container with Auto-suggestions */
+.search-container-relative {
+  position: relative;
+  width: 100%;
 }
 
 /* Search Form Component */
@@ -132,6 +147,82 @@
 .search-button:disabled {
   opacity: 0.7;
   cursor: not-allowed;
+}
+
+/* Auto-suggest Dropdown Overlay */
+.suggestions-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 
+              0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  margin-top: 0.5rem;
+  overflow: hidden;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.dropdown-loading {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.dropdown-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--input-border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s infinite linear;
+}
+
+.suggestions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  border-bottom: 1px solid rgba(229, 231, 235, 0.3);
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover {
+  background-color: var(--input-bg);
+}
+
+.suggestion-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--input-border);
+  object-fit: cover;
+}
+
+.suggestion-login {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
 }
 
 /* Error Alert */
@@ -327,11 +418,17 @@
   text-align: left;
 }
 
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 0.25rem;
+}
+
 .section-title-container {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  margin-bottom: 0.5rem;
 }
 
 .section-title {
@@ -345,6 +442,28 @@
   font-size: 0.875rem;
   color: var(--text-muted);
   font-weight: 500;
+}
+
+.repos-progress-stats {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.repos-progress-track {
+  height: 5px;
+  background-color: var(--input-border);
+  border-radius: 9999px;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.repos-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent-purple));
+  border-radius: 9999px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .repos-grid {
@@ -366,6 +485,7 @@
   gap: 1.25rem;
   transition: var(--transition-normal);
   position: relative;
+  animation: cardFadeIn 0.3s ease-out;
 }
 
 .repo-card:hover {
@@ -580,6 +700,11 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: scale(0.96) translateY(5px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
 /* Media Queries (Responsive Grid setup) */
 @media (max-width: 1024px) {
   .repos-grid {
@@ -627,6 +752,12 @@
   
   .repos-grid {
     grid-template-columns: 1fr;
+  }
+  
+  .section-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
   }
 }
 

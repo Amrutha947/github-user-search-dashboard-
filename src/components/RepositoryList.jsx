@@ -33,11 +33,29 @@ function RepositoryList({ repos }) {
     );
   }
 
+  // Calculate progress percentage for loaded repos
+  const progressPercent = Math.min((visibleCount / sortedRepos.length) * 100, 100);
+
   return (
     <section className="repos-section">
-      <div className="section-title-container">
-        <h3 className="section-title">Top repositories by stars</h3>
-        <p className="section-subtitle">{getSubtitle()}</p>
+      <div className="section-header-row">
+        <div className="section-title-container">
+          <h3 className="section-title">Top repositories by stars</h3>
+          <p className="section-subtitle">{getSubtitle()}</p>
+        </div>
+        
+        {/* Visual Progress Stats */}
+        <div className="repos-progress-stats">
+          <span>{Math.min(visibleCount, sortedRepos.length)} / {sortedRepos.length} Repos</span>
+        </div>
+      </div>
+
+      {/* Sleek Progress Bar Indicator */}
+      <div className="repos-progress-track">
+        <div 
+          className="repos-progress-bar" 
+          style={{ width: `${progressPercent}%` }}
+        ></div>
       </div>
 
       <div className="repos-grid">
