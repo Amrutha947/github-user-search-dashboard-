@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Color Palette - Light Mode */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+
+  --bg-gradient: radial-gradient(circle at 0% 0%, rgba(243, 239, 255, 0.6) 0%, transparent 40%),
+                 radial-gradient(circle at 100% 100%, rgba(224, 247, 250, 0.5) 0%, transparent 40%);
+  --bg-color: #fcfbfe;
+  
+  --card-bg: #ffffff;
+  --card-border: rgba(229, 231, 235, 0.7);
+  --card-shadow: 0 10px 30px -10px rgba(109, 40, 217, 0.05), 
+                 0 1px 3px rgba(0, 0, 0, 0.02);
+  --card-hover-shadow: 0 20px 40px -15px rgba(109, 40, 217, 0.1), 
+                       0 1px 5px rgba(0, 0, 0, 0.03);
+
+  --primary: #6366f1;         /* Indigo */
+  --primary-hover: #4f46e5;
+  --primary-glow: rgba(99, 102, 241, 0.2);
+  
+  --accent-purple: #8b5cf6;  /* Purple */
+  --accent-purple-light: #c084fc;
+  
+  --text-main: #1f2937;      /* Gray 800 */
+  --text-muted: #6b7280;     /* Gray 500 */
+  --text-inverse: #ffffff;
+  
+  --input-bg: #f9fafb;       /* Gray 50 */
+  --input-border: #e5e7eb;   /* Gray 200 */
+  --input-focus-border: #8b5cf6;
+  
+  --error-bg: #fee2e2;       /* Red 100 */
+  --error-text: #dc2626;     /* Red 600 */
+  --error-border: #fca5a5;   /* Red 300 */
+  
+  --border-radius-sm: 8px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+  --border-radius-xl: 32px;
+  
+  --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s ease;
+}
+
+[data-theme="dark"] {
+  /* Color Palette - Dark Mode */
+  --bg-gradient: radial-gradient(circle at 0% 0%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+                 radial-gradient(circle at 100% 100%, rgba(6, 182, 212, 0.1) 0%, transparent 40%);
+  --bg-color: #0b0f19;       /* Deep Slate Blue */
+  
+  --card-bg: #131a2c;        /* Rich Dark Card */
+  --card-border: rgba(30, 41, 59, 0.8);
+  --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  --card-hover-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.6), 
+                       0 0 15px rgba(139, 92, 246, 0.05);
+
+  --primary: #8b5cf6;        /* Bright Purple */
+  --primary-hover: #a78bfa;
+  --primary-glow: rgba(139, 92, 246, 0.3);
+  
+  --text-main: #f3f4f6;      /* Gray 100 */
+  --text-muted: #9ca3af;     /* Gray 400 */
+  
+  --input-bg: #1c253d;
+  --input-border: #2d3748;
+  --input-focus-border: #a78bfa;
+  
+  --error-bg: rgba(239, 68, 68, 0.1);
+  --error-text: #f87171;
+  --error-border: rgba(239, 68, 68, 0.3);
+}
+
+/* Global Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background-color: var(--bg-color);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+a:hover {
+  color: var(--primary-hover);
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--input-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
